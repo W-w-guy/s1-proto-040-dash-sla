@@ -1,0 +1,80 @@
+{
+  "pid": 3244,
+  "code": "S1-PROTO-040",
+  "name": "驾驶舱时效分页原型",
+  "tpl_name": "index.html",
+  "mutations": [
+    [
+      "M1 第 3 名卡点也高亮（Top3 变 Top4）",
+      "pkg/engine.py",
+      "TOP_N_STEPS = 3",
+      "TOP_N_STEPS = 4"
+    ],
+    [
+      "M2 环节达成率改成写死常量",
+      "pkg/engine.py",
+      "        rate = (float(on_time) / n) if n else 1.0",
+      "        rate = 0.75"
+    ],
+    [
+      "M3 明细列少一列（去掉当前状态）",
+      "pkg/engine.py",
+      "COLS = [\"单据类型\", \"单据编号\", \"负责人\", \"开始时间\", \"时限\", \"已用时长\", \"超时时长\", \"当前状态\"]",
+      "COLS = [\"单据类型\", \"单据编号\", \"负责人\", \"开始时间\", \"时限\", \"已用时长\", \"超时时长\"]"
+    ],
+    [
+      "M4 超时时长恒为 0",
+      "pkg/engine.py",
+      "        over = max(0.0, used_min - sla_min)",
+      "        over = 0.0"
+    ],
+    [
+      "M5 空态帧文案改成加载态文案",
+      "pkg/render.py",
+      "'<div class=\"card\" id=\"empty-state\" data-rows=\"0\">'\n            '<h2>本期全部按时</h2>",
+      "'<div class=\"card\" id=\"empty-state\" data-rows=\"0\">'\n            '<h2>正在加载服务时效数据…</h2>"
+    ],
+    [
+      "M6 排行顺序改成升序（最少超时者排第一）",
+      "pkg/engine.py",
+      "arr = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:5]",
+      "arr = sorted(cnt.items(), key=lambda kv: (kv[1], kv[0]))[:5]"
+    ],
+    [
+      "M7 工时计算把周末也算进去",
+      "pkg/engine.py",
+      "        if cur.weekday() >= 5:",
+      "        if False:"
+    ],
+    [
+      "M8 工作时段结束改成 18:00（少算 1 小时/天）",
+      "pkg/engine.py",
+      "    return dt.weekday() < 5 and 9 <= dt.hour < 19",
+      "    return dt.weekday() < 5 and 9 <= dt.hour < 18"
+    ],
+    [
+      "M9 三帧复制成同一份内容",
+      "pkg/render.py",
+      "def frame_loading():\n    body = ('<div class=\"wrap\"><h1>状态帧 · 加载中</h1>'",
+      "def frame_loading():\n    return frame_empty()\n    body = ('<div class=\"wrap\"><h1>状态帧 · 加载中</h1>'"
+    ],
+    [
+      "M10 卡片不再渲染「平均用时」那一行",
+      "pkg/render.py",
+      "            '<div class=\"row\"><span>平均用时</span><b>%s</b></div>'\n            '<div class=\"row\"><span>超时单数</span><b class=\"%s\">%d</b></div>'",
+      "            '<div class=\"row\"><span>超时单数</span><b class=\"%s\">%d</b></div>'"
+    ],
+    [
+      "M11 明细行不再带负责人属性（筛选失效）",
+      "pkg/render.py",
+      "'<tr class=\"doc\" data-env=\"%s\" data-owner=\"%s\" data-doc=\"%s\" data-type=\"%s\">%s</tr>'",
+      "'<tr class=\"doc\" data-env=\"%s\" data-doc=\"%s\" data-type=\"%s\">%s</tr>'"
+    ],
+    [
+      "M12 交互说明删掉计时扣减口径（非工作时间+等待客户暂停）",
+      "tools/gen.py",
+      "\"计时**扣除非工作时间与「等待客户」暂停时长**，完整定义与手算样例见 \"",
+      "\"计时口径见 \""
+    ]
+  ]
+}

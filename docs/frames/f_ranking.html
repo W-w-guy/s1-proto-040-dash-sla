@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>DASH-SLA · 员工超时排行</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI",Arial,sans-serif;
+color:#1f2329;background:#f5f6f8}
+.wrap{max-width:1400px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#646a73;font-size:13px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e5e6eb;border-radius:8px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.env{border:1px solid #e5e6eb;border-radius:6px;padding:12px;cursor:pointer;background:#fff}
+.env.sel{border-color:#0052d9;box-shadow:0 0 0 2px rgba(0,82,217,.12)}
+.env .nm{font-weight:600;font-size:13px;margin-bottom:8px}
+.env .row{display:flex;justify-content:space-between;font-size:12px;color:#646a73}
+.env .big{font-size:22px;font-weight:600;color:#1f2329;line-height:1.2}
+.env .bad{color:#d54941}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e5e6eb;padding:8px 10px;text-align:left}
+th{background:#fafafa;font-weight:600;color:#646a73;white-space:nowrap}
+tr.doc{cursor:pointer}tr.doc:hover{background:#f2f3f5}
+.stepline td{font-size:12px}
+.st.hot{background:#fff1f0;font-weight:600}.st.hot .cnt{color:#d54941}
+.bar{height:6px;background:#e5e6eb;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:#0052d9}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+select,button,input{font:inherit;padding:6px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#fff}
+button.primary{background:#0052d9;color:#fff;border-color:#0052d9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.tag.over{background:#fff1f0;color:#d54941}.tag.ok{background:#e8f8f0;color:#00875a}
+.muted{color:#646a73;font-size:12px}
+.frame-tag{position:fixed;top:8px;right:12px;background:#1f2329;color:#fff;
+padding:3px 10px;border-radius:4px;font-size:12px;z-index:99}
+.placeholder{border:2px dashed #d9d9d9;border-radius:8px;padding:40px;text-align:center}
+.hide{display:none}
+</style></head><body><div class="frame-tag" data-frame="ranking">ranking</div><div class="wrap"><h1>主管视角 · 员工超时排行</h1><div class="card" id="ranking-card"><h2>超时单数前 5 名员工（仅主管可见）</h2><table id="ranking-table"><thead><tr><th>名次</th><th>负责人</th><th>超时单数</th></tr></thead><tbody><tr class="stepline" data-owner-rank="1"><td>1</td><td>业务员 D</td><td>2</td></tr><tr class="stepline" data-owner-rank="2"><td>2</td><td>业务员 A</td><td>1</td></tr><tr class="stepline" data-owner-rank="3"><td>3</td><td>业务员 B</td><td>1</td></tr><tr class="stepline" data-owner-rank="4"><td>4</td><td>业务员 C</td><td>1</td></tr><tr class="stepline" data-owner-rank="5"><td>5</td><td>业务员 E</td><td>1</td></tr></tbody></table></div><div class="card"><p class="muted">该卡片仅主管可见；切到非主管视角后整块隐藏。</p></div></div></body></html>

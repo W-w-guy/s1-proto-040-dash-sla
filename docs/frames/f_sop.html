@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>DASH-SLA · SOP 卡点高亮</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI",Arial,sans-serif;
+color:#1f2329;background:#f5f6f8}
+.wrap{max-width:1400px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#646a73;font-size:13px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e5e6eb;border-radius:8px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.env{border:1px solid #e5e6eb;border-radius:6px;padding:12px;cursor:pointer;background:#fff}
+.env.sel{border-color:#0052d9;box-shadow:0 0 0 2px rgba(0,82,217,.12)}
+.env .nm{font-weight:600;font-size:13px;margin-bottom:8px}
+.env .row{display:flex;justify-content:space-between;font-size:12px;color:#646a73}
+.env .big{font-size:22px;font-weight:600;color:#1f2329;line-height:1.2}
+.env .bad{color:#d54941}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e5e6eb;padding:8px 10px;text-align:left}
+th{background:#fafafa;font-weight:600;color:#646a73;white-space:nowrap}
+tr.doc{cursor:pointer}tr.doc:hover{background:#f2f3f5}
+.stepline td{font-size:12px}
+.st.hot{background:#fff1f0;font-weight:600}.st.hot .cnt{color:#d54941}
+.bar{height:6px;background:#e5e6eb;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:#0052d9}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+select,button,input{font:inherit;padding:6px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#fff}
+button.primary{background:#0052d9;color:#fff;border-color:#0052d9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.tag.over{background:#fff1f0;color:#d54941}.tag.ok{background:#e8f8f0;color:#00875a}
+.muted{color:#646a73;font-size:12px}
+.frame-tag{position:fixed;top:8px;right:12px;background:#1f2329;color:#fff;
+padding:3px 10px;border-radius:4px;font-size:12px;z-index:99}
+.placeholder{border:2px dashed #d9d9d9;border-radius:8px;padding:40px;text-align:center}
+.hide{display:none}
+</style></head><body><div class="frame-tag" data-frame="sop">sop</div><div class="wrap"><h1>SOP 执行监控 · 卡点高亮</h1><div class="card" id="sop-card"><h2>SOP 执行监控</h2><div class="sop" data-sop="SP1"><h3>新会员入会引导</h3><div class="muted">执行中 14 / 按时完成率 85.7%</div><table><thead><tr><th>步骤</th><th>名称</th><th>卡点数</th></tr></thead><tbody><tr class="stepline"><td>SP1-S1</td><td>欢迎礼包与入群</td><td class="cnt">2</td></tr><tr class="stepline"><td>SP1-S2</td><td>资料与标签补全</td><td class="cnt">5</td></tr><tr class="stepline"><td>SP1-S3</td><td>首次需求访谈</td><td class="cnt">7</td></tr><tr class="stepline"><td>SP1-S4</td><td>首次资源推荐</td><td class="cnt">3</td></tr><tr class="stepline"><td>SP1-S5</td><td>首场活动邀约</td><td class="cnt">1</td></tr><tr class="stepline"><td>SP1-S6</td><td>30 天回访</td><td class="cnt">0</td></tr></tbody></table></div><div class="sop" data-sop="SP2"><h3>活动全流程</h3><div class="muted">执行中 9 / 按时完成率 77.8%</div><table><thead><tr><th>步骤</th><th>名称</th><th>卡点数</th></tr></thead><tbody><tr class="stepline"><td>SP2-S1</td><td>立项确认</td><td class="cnt">1</td></tr><tr class="stepline"><td>SP2-S2</td><td>嘉宾与议程</td><td class="cnt">6</td></tr><tr class="stepline"><td>SP2-S3</td><td>宣传与报名开启</td><td class="cnt">4</td></tr><tr class="stepline"><td>SP2-S4</td><td>报名进度检查</td><td class="cnt">2</td></tr><tr class="stepline"><td>SP2-S5</td><td>场地与物料</td><td class="cnt">0</td></tr><tr class="stepline"><td>SP2-S6</td><td>现场签到</td><td class="cnt">1</td></tr><tr class="stepline"><td>SP2-S7</td><td>会后总结与跟进</td><td class="cnt">3</td></tr></tbody></table></div><div class="sop" data-sop="SP3"><h3>招商接待与参观</h3><div class="muted">执行中 11 / 按时完成率 90.9%</div><table><thead><tr><th>步骤</th><th>名称</th><th>卡点数</th></tr></thead><tbody><tr class="stepline"><td>SP3-S1</td><td>预约确认</td><td class="cnt">0</td></tr><tr class="stepline"><td>SP3-S2</td><td>到访登记</td><td class="cnt">1</td></tr><tr class="stepline"><td>SP3-S3</td><td>参观动线</td><td class="cnt">2</td></tr><tr class="stepline"><td>SP3-S4</td><td>需求访谈</td><td class="cnt">4</td></tr><tr class="stepline"><td>SP3-S5</td><td>方案发送</td><td class="cnt">5</td></tr></tbody></table></div><h3 style="margin-top:16px">卡点最多的 3 个步骤（高亮）</h3><table id="sop-top"><thead><tr><th>名次</th><th>SOP / 步骤</th><th>步骤编号</th><th>卡点数</th></tr></thead><tbody><tr class="stepline st hot" data-step="SP1-S3" data-rank="1" data-stuck="7"><td>1</td><td>新会员入会引导 / 首次需求访谈</td><td>SP1-S3</td><td class="cnt">7</td></tr><tr class="stepline st hot" data-step="SP2-S2" data-rank="2" data-stuck="6"><td>2</td><td>活动全流程 / 嘉宾与议程</td><td>SP2-S2</td><td class="cnt">6</td></tr><tr class="stepline st hot" data-step="SP1-S2" data-rank="3" data-stuck="5"><td>3</td><td>新会员入会引导 / 资料与标签补全</td><td>SP1-S2</td><td class="cnt">5</td></tr></tbody></table></div></div></body></html>

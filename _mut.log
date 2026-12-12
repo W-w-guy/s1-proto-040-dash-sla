@@ -1,0 +1,17 @@
+[OK] 原件基线全绿（副本内 1 passed）
+[CAUGHT] M1 第 3 名卡点也高亮（Top3 变 Top4）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac3_exactly_three_highlighted - AssertionErr...）
+[CAUGHT] M2 环节达成率改成写死常量  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac1_rate_recomputed_from_detail_csv - Assert...）
+[CAUGHT] M3 明细列少一列（去掉当前状态）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac2_exactly_eight_columns_in_order - Asserti...）
+[CAUGHT] M4 超时时长恒为 0  -> 测试正确地变红了（FAILED tests/test_proto.py::test_hardcoded_over_counts - AssertionError: {'线...）
+[CAUGHT] M5 空态帧文案改成加载态文案  -> 测试正确地变红了（FAILED tests/test_proto.py::test_empty_frame_shows_empty_wording_not_loading）
+[CAUGHT] M6 排行顺序改成升序（最少超时者排第一）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_hardcoded_ranking_first_is_business_d - Asse...）
+[CAUGHT] M7 工时计算把周末也算进去  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac4_timing_excludes_weekend - AssertionError...）
+[CAUGHT] M8 工作时段结束改成 18:00（少算 1 小时/天）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_hardcoded_work_hours_end_at_19 - AssertionEr...）
+[CAUGHT] M9 三帧复制成同一份内容  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac5_each_state_frame_is_distinct_content - A...）
+[CAUGHT] M10 卡片不再渲染「平均用时」那一行  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac1_six_cards_exactly - AssertionError: []）
+[CAUGHT] M11 明细行不再带负责人属性（筛选失效）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac1_six_cards_exactly - AssertionError: []）
+[CAUGHT] M12 交互说明删掉计时扣减口径（非工作时间+等待客户暂停）  -> 测试正确地变红了（FAILED tests/test_proto.py::test_ac4_interaction_md_states_both_deductions - ...）
+
+说明：上面每条 CAUGHT 都是「故意改坏后测试变红」，这是它应该有的样子；
+      要看的是 MISSED（改坏了但没被抓到）与 INVALID（改坏没生效，需重选锚点）。
+MUTATION SUMMARY  CAUGHT 12 / MISSED 0 / INVALID 0  （共 12 处）

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>DASH-SLA · 交互态 · 导出用途</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 -apple-system,"Segoe UI",Arial,sans-serif;
+color:#1f2329;background:#f5f6f8}
+.wrap{max-width:1400px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#646a73;font-size:13px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #e5e6eb;border-radius:8px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.env{border:1px solid #e5e6eb;border-radius:6px;padding:12px;cursor:pointer;background:#fff}
+.env.sel{border-color:#0052d9;box-shadow:0 0 0 2px rgba(0,82,217,.12)}
+.env .nm{font-weight:600;font-size:13px;margin-bottom:8px}
+.env .row{display:flex;justify-content:space-between;font-size:12px;color:#646a73}
+.env .big{font-size:22px;font-weight:600;color:#1f2329;line-height:1.2}
+.env .bad{color:#d54941}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid #e5e6eb;padding:8px 10px;text-align:left}
+th{background:#fafafa;font-weight:600;color:#646a73;white-space:nowrap}
+tr.doc{cursor:pointer}tr.doc:hover{background:#f2f3f5}
+.stepline td{font-size:12px}
+.st.hot{background:#fff1f0;font-weight:600}.st.hot .cnt{color:#d54941}
+.bar{height:6px;background:#e5e6eb;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:#0052d9}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+select,button,input{font:inherit;padding:6px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#fff}
+button.primary{background:#0052d9;color:#fff;border-color:#0052d9}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.tag.over{background:#fff1f0;color:#d54941}.tag.ok{background:#e8f8f0;color:#00875a}
+.muted{color:#646a73;font-size:12px}
+.frame-tag{position:fixed;top:8px;right:12px;background:#1f2329;color:#fff;
+padding:3px 10px;border-radius:4px;font-size:12px;z-index:99}
+.placeholder{border:2px dashed #d9d9d9;border-radius:8px;padding:40px;text-align:center}
+.hide{display:none}
+</style></head><body><div class="frame-tag" data-frame="export">export</div><div class="wrap"><h1>交互态 · 导出需填写用途</h1><div class="card" id="export-frame"><div class="toolbar"><label>负责人 <select id="owner-select"><option value="">全部</option><option value="业务员 A">业务员 A</option><option value="业务员 B">业务员 B</option><option value="业务员 D">业务员 D</option><option value="业务员 C">业务员 C</option><option value="业务员 E">业务员 E</option></select></label><label>视角 <select id="role-select"><option value="主管">主管</option><option value="非主管">非主管</option></select></label><span id="filter-hint" class="muted">当前筛选：环节=全部 / 负责人=全部</span><span style="flex:1"></span><input id="export-purpose" placeholder="导出用途（至少 4 字）" size="24"><button id="btn-export" class="primary" disabled>导出明细</button><span id="export-state" class="muted" data-exported="0"></span></div><div id="filtered-rows" data-filtered-rows="19"><table id="detail-table"><thead><tr><th>单据类型</th><th>单据编号</th><th>负责人</th><th>开始时间</th><th>时限</th><th>已用时长</th><th>超时时长</th><th>当前状态</th></tr></thead><tbody><tr class="doc" data-env="E1" data-owner="业务员 A" data-doc="LD-2026-0101" data-type="线索首次响应"><td>线索首次响应</td><td>LD-2026-0101</td><td>业务员 A</td><td>2026-11-02T09:10</td><td>2 小时</td><td>1 小时 48 分</td><td>0 分</td><td><span class="tag ok">已超时</span></td></tr><tr class="doc" data-env="E1" data-owner="业务员 B" data-doc="LD-2026-0117" data-type="线索首次响应"><td>线索首次响应</td><td>LD-2026-0117</td><td>业务员 B</td><td>2026-11-03T17:40</td><td>2 小时</td><td>1 小时 36 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E1" data-owner="业务员 A" data-doc="LD-2026-0133" data-type="线索首次响应"><td>线索首次响应</td><td>LD-2026-0133</td><td>业务员 A</td><td>2026-11-05T10:20</td><td>2 小时</td><td>1 小时 6 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E1" data-owner="业务员 D" data-doc="LD-2026-0155" data-type="线索首次响应"><td>线索首次响应</td><td>LD-2026-0155</td><td>业务员 D</td><td>2026-11-24T09:05</td><td>2 小时</td><td>2 小时 42 分</td><td>42 分</td><td><span class="tag over">已超时</span></td></tr><tr class="doc" data-env="E2" data-owner="业务员 C" data-doc="MB-2026-0042" data-type="入会申请审核"><td>入会申请审核</td><td>MB-2026-0042</td><td>业务员 C</td><td>2026-11-04T14:00</td><td>8 小时</td><td>3 小时</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E2" data-owner="业务员 B" data-doc="MB-2026-0058" data-type="入会申请审核"><td>入会申请审核</td><td>MB-2026-0058</td><td>业务员 B</td><td>2026-11-06T09:30</td><td>8 小时</td><td>9 小时</td><td>1 小时</td><td><span class="tag over">已超时</span></td></tr><tr class="doc" data-env="E2" data-owner="业务员 D" data-doc="MB-2026-0061" data-type="入会申请审核"><td>入会申请审核</td><td>MB-2026-0061</td><td>业务员 D</td><td>2026-11-09T16:45</td><td>8 小时</td><td>8 小时 40 分</td><td>40 分</td><td><span class="tag over">已超时</span></td></tr><tr class="doc" data-env="E2" data-owner="业务员 E" data-doc="MB-2026-0077" data-type="入会申请审核"><td>入会申请审核</td><td>MB-2026-0077</td><td>业务员 E</td><td>2026-11-27T10:40</td><td>8 小时</td><td>4 小时 24 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E3" data-owner="业务员 C" data-doc="MT-2026-0210" data-type="对接申请审核"><td>对接申请审核</td><td>MT-2026-0210</td><td>业务员 C</td><td>2026-11-10T11:00</td><td>24 小时</td><td>5 小时</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E3" data-owner="业务员 C" data-doc="MT-2026-0224" data-type="对接申请审核"><td>对接申请审核</td><td>MT-2026-0224</td><td>业务员 C</td><td>2026-11-12T15:20</td><td>24 小时</td><td>25 小时</td><td>1 小时</td><td><span class="tag over">已超时</span></td></tr><tr class="doc" data-env="E3" data-owner="业务员 E" data-doc="MT-2026-0231" data-type="对接申请审核"><td>对接申请审核</td><td>MT-2026-0231</td><td>业务员 E</td><td>2026-11-14T09:00</td><td>24 小时</td><td>1 小时 30 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E4" data-owner="业务员 A" data-doc="RP-2026-0305" data-type="报修响应"><td>报修响应</td><td>RP-2026-0305</td><td>业务员 A</td><td>2026-11-11T08:50</td><td>4 小时</td><td>5 小时 14 分</td><td>1 小时 14 分</td><td><span class="tag over">已超时</span></td></tr><tr class="doc" data-env="E4" data-owner="业务员 E" data-doc="RP-2026-0312" data-type="报修响应"><td>报修响应</td><td>RP-2026-0312</td><td>业务员 E</td><td>2026-11-13T19:30</td><td>4 小时</td><td>1 小时</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E4" data-owner="业务员 B" data-doc="RP-2026-0321" data-type="报修响应"><td>报修响应</td><td>RP-2026-0321</td><td>业务员 B</td><td>2026-11-26T16:10</td><td>4 小时</td><td>2 小时</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E5" data-owner="业务员 B" data-doc="QT-2026-0407" data-type="报价审批"><td>报价审批</td><td>QT-2026-0407</td><td>业务员 B</td><td>2026-11-16T10:05</td><td>16 小时</td><td>8 小时 48 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E5" data-owner="业务员 E" data-doc="QT-2026-0411" data-type="报价审批"><td>报价审批</td><td>QT-2026-0411</td><td>业务员 E</td><td>2026-11-17T13:15</td><td>16 小时</td><td>1 小时 45 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E5" data-owner="业务员 D" data-doc="QT-2026-0418" data-type="报价审批"><td>报价审批</td><td>QT-2026-0418</td><td>业务员 D</td><td>2026-11-18T09:40</td><td>16 小时</td><td>9 小时 20 分</td><td>0 分</td><td><span class="tag ok">已超时</span></td></tr><tr class="doc" data-env="E6" data-owner="业务员 C" data-doc="EV-2026-0503" data-type="活动报名审核"><td>活动报名审核</td><td>EV-2026-0503</td><td>业务员 C</td><td>2026-11-19T09:20</td><td>12 小时</td><td>6 小时 36 分</td><td>0 分</td><td><span class="tag ok">已处理</span></td></tr><tr class="doc" data-env="E6" data-owner="业务员 E" data-doc="EV-2026-0511" data-type="活动报名审核"><td>活动报名审核</td><td>EV-2026-0511</td><td>业务员 E</td><td>2026-11-20T14:30</td><td>12 小时</td><td>13 小时</td><td>1 小时</td><td><span class="tag over">已超时</span></td></tr></tbody></table></div></div><div class="card"><p class="muted">规则：用途不足 4 字时「导出明细」按钮保持禁用，填够后启用；点击后记录用途并给出可核对的状态变更。</p></div></div><script>
+(function(){
+  var env=null, owner=null, role='主管';
+  function q(s,r){return (r||document).querySelector(s);}
+  function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function applyFilter(){
+    var rows=qa('tr.doc'), n=0;
+    rows.forEach(function(tr){
+      var okE = !env || tr.getAttribute('data-env')===env;
+      var okO = !owner || tr.getAttribute('data-owner')===owner;
+      var show = okE && okO;
+      tr.classList.toggle('hide', !show);
+      if(show) n++;
+    });
+    var c=q('#filtered-rows'); if(c) c.setAttribute('data-filtered-rows', String(n));
+    var t=q('#filter-hint');
+    if(t){ t.textContent = '当前筛选：环节='+(env||'全部')+' / 负责人='+(owner||'全部')
+      +'，命中 '+n+' 行'; }
+    qa('.env').forEach(function(el){ el.classList.toggle('sel', el.getAttribute('data-env')===env); });
+  }
+  qa('.env').forEach(function(el){
+    el.addEventListener('click', function(){
+      var e=el.getAttribute('data-env');
+      env = (env===e)? null : e;    // 再次点击取消
+      applyFilter();
+    });
+  });
+  var os=q('#owner-select');
+  if(os){ os.addEventListener('change', function(){ owner=os.value||null; applyFilter(); }); }
+  qa('tr.doc').forEach(function(tr){
+    tr.addEventListener('click', function(){
+      var doc=tr.getAttribute('data-doc');
+      location.href='frames/f_doc_placeholder.html?doc='+encodeURIComponent(doc)
+        +'&type='+encodeURIComponent(tr.getAttribute('data-type'));
+    });
+  });
+  var rk=q('#ranking-card'), rs=q('#role-select');
+  function applyRole(){ if(rk){ rk.classList.toggle('hide', role!=='主管'); } }
+  if(rs){ rs.addEventListener('change', function(){ role=rs.value; applyRole(); }); }
+  applyRole();
+  // 导出：用途 <4 字时按钮禁用（AC 里点名的交互）
+  var btn=q('#btn-export'), inp=q('#export-purpose');
+  if(btn&&inp){
+    function sync(){ btn.disabled = (inp.value.trim().length < 4); }
+    inp.addEventListener('input', sync); sync();
+    btn.addEventListener('click', function(){
+      var p=q('#export-state');
+      if(p){ p.textContent='已提交导出申请，用途：'+inp.value.trim(); p.setAttribute('data-exported','1'); }
+    });
+  }
+})();
+</script></body></html>
